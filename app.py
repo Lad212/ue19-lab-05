@@ -17,3 +17,5 @@ if __name__ == "__main__":
         print(get_joke())
     except requests.RequestException as e:
         print(f"Erreur lors de l'appel à l'API : {e}")
+
+

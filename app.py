@@ -3,17 +3,17 @@ import requests
 URL = "https://v2.jokeapi.dev/joke/Any?safe-mode"
 
 
-def main():
+def get_joke():
     response = requests.get(URL, timeout=10)
     response.raise_for_status()
     data = response.json()
-
     if data["type"] == "single":
-        print(data["joke"])
-    else:
-        print(data["setup"])
-        print(data["delivery"])
+        return data["joke"]
+    return f"{data['setup']}\n{data['delivery']}"
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        print(get_joke())
+    except requests.RequestException as e:
+        print(f"Erreur lors de l'appel à l'API : {e}")

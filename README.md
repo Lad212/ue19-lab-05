@@ -22,3 +22,4 @@ python app.py
 docker build -t ue19-lab-05 .
 docker run --rm ue19-lab-05
 ```
+
